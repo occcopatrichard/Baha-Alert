@@ -25,6 +25,11 @@ To develop a reporting system where residents submit flood levels and responders
 **Main CRUD resources (minimum):** Flood reports, Areas, Alert levels  
 **Key feature beyond CRUD:** Map of recent verified reports that refreshes every few seconds
 
+## Who can do what
+
+Residents submit flood reports and see the live map. Barangay responders verify reports in their barangay. Only MDRRMO
+staff manage areas and alert levels. Only verified reports appear on the map.
+
 ---
 
 ## Requirements for every IT304 system
