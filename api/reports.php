@@ -52,7 +52,6 @@ switch ($method) {
             ]);
         }
 
-        // Default: Live map strictly exposes ONLY verified reports
         $sql = 'SELECT r.id, r.area_id, a.name AS area_name, a.purok,
                        r.depth_level, r.photo_url, r.map_pin, r.status, r.created_at
                 FROM flood_reports r
@@ -99,7 +98,7 @@ switch ($method) {
         assertAreaExists($pdo, $areaId);
         $mapPin = assertValidMapPin($mapPinRaw);
 
-        // Enforce server-side 'pending' initial status until verified by responder
+        
         $stmt = $pdo->prepare(
             'INSERT INTO flood_reports (user_id, area_id, depth_level, photo_url, map_pin, status)
              VALUES (:user_id, :area_id, :depth_level, :photo_url, :map_pin, :status)'
@@ -143,7 +142,6 @@ switch ($method) {
             sendJson(404, ['error' => 'Flood report not found']);
         }
 
-        // Enforce jurisdiction rule before allowing verification/status updates
         assertResponderJurisdiction($user, (int) $report['area_id']);
 
         $nextStatus = isset($data['status']) ? (string) $data['status'] : (string) $report['status'];

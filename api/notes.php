@@ -1,10 +1,5 @@
 <?php
-// Example REST endpoint: /api/notes.php
-//   GET              -> list notes
-//   POST   {title}   -> create
-//   PUT    ?id= {title} -> update
-//   DELETE ?id=      -> delete
-// Copy this file as a starting point for your own resources (e.g. requests.php, users.php).
+
 require __DIR__ . '/db.php';
 
 $method = $_SERVER['REQUEST_METHOD'];

@@ -37,10 +37,7 @@ function assertAreaExists(PDO $pdo, int $areaId): array
     return $area;
 }
 
-/**
- * Rule: Barangay responders can only verify or update reports
- * assigned to their designated jurisdiction_area_id.
- */
+
 function assertResponderJurisdiction(array $user, int $targetAreaId): void
 {
     if ($user['role'] === 'mdrrmo_staff') {
@@ -65,18 +62,13 @@ function assertResponderJurisdiction(array $user, int $targetAreaId): void
     sendJson(403, ['error' => 'Rule violation: residents cannot verify or update flood reports']);
 }
 
-/**
- * Rule: Only authorized MDRRMO staff can create, update, or delete areas
- * and post official alert levels.
- */
+
 function assertMdrrmoOnly(array $user): void
 {
     requireRole($user, ['mdrrmo_staff']);
 }
 
-/**
- * Rule: Prevent invalid report workflow transitions (e.g., rejecting an already resolved report).
- */
+
 function assertValidReportTransition(string $currentStatus, string $nextStatus): void
 {
     if (!in_array($nextStatus, VALID_REPORT_STATUSES, true)) {

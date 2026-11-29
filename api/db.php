@@ -41,8 +41,6 @@ function json_in(): array {
     return is_array($data) ? $data : [];
 }
 
-// Turn any uncaught error into a JSON 500. The details go to the PHP error log
-// (on the server: your private log page), not to the browser.
 set_exception_handler(function (Throwable $e) {
     error_log($e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
     json_out(['error' => 'Server error'], 500);
