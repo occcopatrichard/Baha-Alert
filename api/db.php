@@ -43,5 +43,5 @@ function json_in(): array {
 
 set_exception_handler(function (Throwable $e) {
     error_log($e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
-    json_out(['error' => 'Server error'], 500);
+    json_out(['error' => 'Server error', 'detail' => $e->getMessage()], 500);
 });
