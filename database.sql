@@ -3,6 +3,8 @@ CREATE TABLE `areas` (
   `name` VARCHAR(100) NOT NULL COMMENT 'Barangay or zone name (e.g., Sambulawan)',
   `purok` VARCHAR(100) NOT NULL COMMENT 'Specific purok or sitio',
   `description` TEXT NULL,
+  `latitude` DECIMAL(10,7) NULL,
+  `longitude` DECIMAL(10,7) NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_area_purok` (`name`, `purok`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -62,10 +64,10 @@ CREATE TABLE `alert_levels` (
     ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `areas` (`id`, `name`, `purok`, `description`) VALUES
-(1, 'Sambulawan', 'Purok 1 - Riverside', 'Low-lying residential zone directly beside the creek; prone to flash flooding.'),
-(2, 'Sambulawan', 'Purok 2 - Lower Highway', 'Main access road junction near the elementary school; experiences knee-deep runoff.'),
-(3, 'Kauswagan', 'Purok 4 - Coastal', 'Separate barangay jurisdiction used to test responder access boundaries.');
+INSERT INTO `areas` (`id`, `name`, `purok`, `description`, `latitude`, `longitude`) VALUES
+(1, 'Sambulawan', 'Purok 1 - Riverside', 'Low-lying residential zone directly beside the creek; prone to flash flooding.', 8.5082100, 124.6411200),
+(2, 'Sambulawan', 'Purok 2 - Lower Highway', 'Main access road junction near the elementary school; experiences knee-deep runoff.', 8.5091000, 124.6420000),
+(3, 'Kauswagan', 'Purok 4 - Coastal', 'Separate barangay jurisdiction used to test responder access boundaries.', 8.4981200, 124.6389000);
 
 INSERT INTO `users` (`id`, `full_name`, `email`, `password_hash`, `role`, `jurisdiction_area_id`) VALUES
 (1, 'Juan Dela Cruz', 'juan.resident@bahaalert.local', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'resident', NULL),
