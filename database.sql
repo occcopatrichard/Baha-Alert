@@ -1,18 +1,3 @@
-
-SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
-SET time_zone = "+08:00";
-
-CREATE DATABASE IF NOT EXISTS `it306_copat`
-  DEFAULT CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-USE `it306_copat`;
-
-DROP TABLE IF EXISTS `alert_levels`;
-DROP TABLE IF EXISTS `flood_reports`;
-DROP TABLE IF EXISTS `users`;
-DROP TABLE IF EXISTS `areas`;
-
 CREATE TABLE `areas` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `name` VARCHAR(100) NOT NULL COMMENT 'Barangay or zone name (e.g., Sambulawan)',
