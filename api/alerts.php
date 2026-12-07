@@ -152,6 +152,18 @@ switch ($method) {
             'data'    => $fetch->fetch(),
         ]);
 
+    case 'DELETE':
+        $user = requireAuth();
+        assertMdrrmoOnly($user);
+        $id = (int) ($_GET['id'] ?? 0);
+        if ($id <= 0) sendJson(422, ['error' => 'Valid alert id is required']);
+        $find = $pdo->prepare('SELECT id FROM alert_levels WHERE id = :id LIMIT 1');
+        $find->execute(['id' => $id]);
+        if (!$find->fetch()) sendJson(404, ['error' => 'Alert level record not found']);
+        $delete = $pdo->prepare('DELETE FROM alert_levels WHERE id = :id');
+        $delete->execute(['id' => $id]);
+        sendJson(200, ['message' => 'Alert deleted']);
+
     default:
         sendJson(405, ['error' => 'Method not allowed']);
 }

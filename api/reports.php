@@ -178,6 +178,18 @@ switch ($method) {
             'data'    => $updated->fetch(),
         ]);
 
+    case 'DELETE':
+        $user = requireAuth();
+        assertMdrrmoOnly($user);
+        $id = (int) ($_GET['id'] ?? 0);
+        if ($id <= 0) sendJson(422, ['error' => 'Valid report id is required']);
+        $find = $pdo->prepare('SELECT id FROM flood_reports WHERE id = :id LIMIT 1');
+        $find->execute(['id' => $id]);
+        if (!$find->fetch()) sendJson(404, ['error' => 'Flood report not found']);
+        $delete = $pdo->prepare('DELETE FROM flood_reports WHERE id = :id');
+        $delete->execute(['id' => $id]);
+        sendJson(200, ['message' => 'Flood report deleted']);
+
     default:
         sendJson(405, ['error' => 'Method not allowed']);
 }
